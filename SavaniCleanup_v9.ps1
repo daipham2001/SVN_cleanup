@@ -2,8 +2,8 @@ param(
     [string]$ConfigPath = "C:\IT_Scripts\cleanup_config.json",
     [string]$LogFile    = "C:\IT_Scripts\Cleanup_Log.txt"
 )
-# ĐÃ SỬA THÀNH 16
-$CurrentVersion = 16
+# ĐÃ SỬA THÀNH 17 28/11/2026
+$CurrentVersion = 17
 # ===========================================================
 #  SAVANI IT CLEANUP V16 FINAL - Production Ready
 #  - Tich hop Auto-Update Script (.ps1) + Config (.json)
@@ -328,7 +328,7 @@ try {
                 try {
                     $fullPath = Join-Path $userDir $zPath
                     if (-not (Test-Path $fullPath -ErrorAction SilentlyContinue)) { continue }
-                    $targets = Get-ChildItem $fullPath -Directory -Recurse -Depth 2 -ErrorAction SilentlyContinue |
+                    $targets = Get-ChildItem $fullPath -Directory -Recurse -Depth 5 -ErrorAction SilentlyContinue |
                                Where-Object { $config.JunkFolders -contains $_.Name }
                     foreach ($t in $targets) {
                         if ($global:timeoutHit) { break }
